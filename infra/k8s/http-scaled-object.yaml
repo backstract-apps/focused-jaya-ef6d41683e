@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: focused-jaya-ef6d41683e-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-1-backstractelb-a9f0ca-coll-3a3d3ee816574ee89e0df4d7bc383de9/ # e.g. /infallible-naveen-... focused-jaya-ef6d41683e/
+  scaleTargetRef:
+    name: focused-jaya-ef6d41683e-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: focused-jaya-ef6d41683e-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
